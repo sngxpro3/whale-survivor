@@ -25,6 +25,49 @@ body{background:linear-gradient(180deg,#070f2e 0%,#14235c 55%,#27408b 100%);padd
 #btnPause{position:absolute;top:10px;right:10px;z-index:6;width:42px;height:42px;border-radius:50%;
  border:2px solid rgba(147,197,253,.8);background:rgba(15,23,66,.75);color:#fff;font-size:15px;font-weight:900;}
 #yuehua-credit{text-align:center;font-size:10px;color:rgba(191,219,254,.75);}
+/* --- v0.4.0 HUD polish: glossy badges/bars/buttons, unified night-gold style --- */
+.hud{display:flex;align-items:stretch;gap:8px;}
+.hud__cell{flex:1;background:linear-gradient(180deg,rgba(51,74,140,.92),rgba(17,29,72,.94));
+ border:1.5px solid rgba(147,197,253,.55);border-radius:14px;padding:6px 12px 7px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(2,6,23,.45),0 3px 10px rgba(2,6,23,.5);
+ font-size:19px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(2,6,23,.8);}
+.hud__label{display:block;font-size:10px;font-weight:800;letter-spacing:2px;color:#93c5fd;margin-bottom:1px;}
+.hud__mid{align-items:center;justify-content:center;color:#fde68a;}
+#hudWave{display:inline-block;background:linear-gradient(180deg,#fde047,#d97706);color:#451a03;
+ border:1.5px solid #fef9c3;border-radius:999px;padding:2px 14px;font-size:15px;font-weight:900;
+ text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 8px rgba(217,119,6,.55);}
+.hud__time{font-size:12px;font-weight:800;color:#bfdbfe;margin-top:3px;}
+.hud__right{text-align:right;}
+.hud__health{font-size:17px;letter-spacing:1px;color:#fb7185;text-shadow:0 0 8px rgba(244,63,94,.65),0 1px 2px rgba(2,6,23,.8);}
+.hud__health .hp-empty{color:rgba(251,113,133,.28);text-shadow:none;}
+.hud__health .hp-num{font-size:13px;font-weight:900;color:#fff;margin-left:5px;letter-spacing:0;}
+.xpbar{position:relative;height:18px;margin-top:8px;border-radius:999px;overflow:hidden;
+ background:linear-gradient(180deg,rgba(2,6,23,.85),rgba(15,23,66,.9));
+ border:1.5px solid rgba(250,204,21,.65);
+ box-shadow:inset 0 2px 5px rgba(0,0,0,.7),0 2px 8px rgba(2,6,23,.5);}
+.xpbar__fill{height:100%;border-radius:999px;position:relative;
+ background:linear-gradient(180deg,#fef08a 0%,#facc15 45%,#d97706 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 12px rgba(250,204,21,.75);}
+.xpbar__lv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-size:11px;font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 1px 3px rgba(2,6,23,.95);}
+#btnPause{background:radial-gradient(circle at 32% 28%,rgba(147,197,253,.95),rgba(29,78,216,.92) 62%,rgba(23,37,84,.96));
+ border:2px solid rgba(224,242,254,.9);
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.65),inset 0 -6px 10px rgba(2,6,23,.5),0 4px 12px rgba(2,6,23,.55);
+ text-shadow:0 1px 2px rgba(2,6,23,.8);}
+#btnPause:active{transform:scale(.93);}
+.btn{border-radius:999px;border:1.5px solid rgba(147,197,253,.7);
+ background:linear-gradient(180deg,rgba(51,74,140,.95),rgba(17,29,72,.96));color:#e0f2fe;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -6px 12px rgba(2,6,23,.45),0 4px 12px rgba(2,6,23,.5);}
+.btn:active{transform:scale(.96);}
+.btn--primary{background:linear-gradient(180deg,#fbcfe8,#ec4899 55%,#be185d);border-color:#fde68a;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -8px 14px rgba(80,7,36,.45),0 0 18px rgba(236,72,153,.55);}
+.card{background:linear-gradient(180deg,rgba(51,74,140,.94),rgba(17,29,72,.96));
+ border:1.5px solid rgba(250,204,21,.6);border-radius:16px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(2,6,23,.55);}
+.toast{background:linear-gradient(180deg,rgba(51,74,140,.95),rgba(17,29,72,.95));
+ border:1.5px solid rgba(250,204,21,.7);border-radius:999px;color:#fef9c3;font-weight:900;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 14px rgba(2,6,23,.55);}
+.playfield{border-radius:18px;box-shadow:0 10px 34px rgba(2,6,23,.65),0 0 0 1.5px rgba(147,197,253,.35);}
 """
 
 game = read("Alienix/js/game.js")
@@ -144,8 +187,9 @@ game = re.sub(r"function drawPlayer\(\) \{.*?\n\t\}",
   "\t\tvar img = S.princess[dir][frame];\n"
   "\t\tctx.save();\n"
   "\t\tif (p.iframe > 0 && Math.floor(p.iframe * 20) % 2) { ctx.globalAlpha = 0.4; }\n"
-  "\t\tctx.imageSmoothingEnabled = false;\n"
-  "\t\tvar dw = 56, dh = 71;\n"
+  "\t\tctx.imageSmoothingEnabled = true;\n"
+  "\t\tvar dw = 60, dh = 76;\n"
+  "\t\tctx.drawImage(S.shadow, p.x - 30, p.y + dh / 2 - 13, 60, 25);\n"
   "\t\tp.trail = p.trail || [];\n"
   "\t\tif (p.moving) { p.trail.push({ x: p.x, y: p.y, dir: dir }); if (p.trail.length > 14) { p.trail.shift(); } } else if (p.trail.length) { p.trail.shift(); }\n"
   "\t\tfor (var ti = 0; ti < p.trail.length; ti++) { var tp = p.trail[ti]; ctx.globalAlpha = 0.05 + 0.2 * ti / p.trail.length; ctx.drawImage(S.princess[tp.dir][frame], tp.x - dw / 2, tp.y - dh / 2, dw, dh); }\n"
@@ -161,47 +205,78 @@ game = re.sub(r"function drawEnemy\(e\) \{.*?\n\t\}\n\n\tfunction drawBullet",
   "\t\tvar img = set[frame];\n"
   "\t\tvar dw = e.r * 3.1, dh = dw * img.height / img.width;\n"
   "\t\tctx.save();\n"
-  "\t\tctx.imageSmoothingEnabled = false;\n"
+  "\t\tctx.imageSmoothingEnabled = true;\n"
+  "\t\tctx.drawImage(S.shadow, e.x - dw * 0.42, e.y + dh / 2 - dw * 0.16, dw * 0.84, dw * 0.35);\n"
   "\t\tvar ol = S.outlines[e.type] ? S.outlines[e.type][frame] : null;\n"
   "\t\tif (ol) { ctx.globalAlpha = 0.55 + 0.4 * Math.abs(Math.sin(elapsed * 7 + (e.wob || 0))); var ow = dw * ol.width / img.width, oh = dh * ol.height / img.height; ctx.drawImage(ol, e.x - ow / 2, e.y - oh / 2, ow, oh); ctx.globalAlpha = 1; }\n"
   "\t\tif (e.flash > 0) { ctx.globalAlpha = 0.5; }\n"
   "\t\tctx.drawImage(img, e.x - dw / 2, e.y - dh / 2, dw, dh);\n"
   "\t\tctx.restore();\n"
   "\t\tif (e.boss || e.elite) {\n"
-  "\t\t\tvar w = e.r * 2;\n"
-  "\t\t\tctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(e.x - w / 2, e.y - e.r - 14, w, 5);\n"
-  "\t\t\tctx.fillStyle = '#fde047'; ctx.fillRect(e.x - w / 2, e.y - e.r - 14, w * Math.max(0, e.hp / e.maxHp), 5);\n"
+  "\t\t\tvar w = e.r * 2.2, bx2 = e.x - w / 2, by2 = e.y - e.r - 20;\n"
+  "\t\t\tctx.fillStyle = 'rgba(2,6,23,.72)'; ctx.beginPath(); ctx.roundRect(bx2 - 1.5, by2 - 1.5, w + 3, 10, 5); ctx.fill();\n"
+  "\t\t\tvar hpg = ctx.createLinearGradient(0, by2, 0, by2 + 7); hpg.addColorStop(0, '#fef08a'); hpg.addColorStop(0.5, '#facc15'); hpg.addColorStop(1, '#d97706');\n"
+  "\t\t\tctx.fillStyle = hpg; ctx.beginPath(); ctx.roundRect(bx2, by2, Math.max(7, w * Math.max(0, e.hp / e.maxHp)), 7, 3.5); ctx.fill();\n"
+  "\t\t\tctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(bx2 + 2, by2 + 1, Math.max(3, w * Math.max(0, e.hp / e.maxHp) - 4), 2);\n"
   "\t\t}\n\t}\n\n\tfunction drawBullet", game, count=1, flags=re.S)
 
 # high-contrast projectiles + pulsing star gems
 game = re.sub(r"function drawBullet\(b\) \{.*?\n\t\}",
   "function drawBullet(b) {\n"
   "\t\tctx.save();\n"
-  "\t\tctx.strokeStyle = 'rgba(56,189,248,.55)'; ctx.lineWidth = 5; ctx.lineCap = 'round';\n"
-  "\t\tctx.beginPath(); ctx.moveTo(b.x - b.vx * 2.4, b.y - b.vy * 2.4); ctx.lineTo(b.x, b.y); ctx.stroke();\n"
-  "\t\tctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 6.28); ctx.fill();\n"
-  "\t\tctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(b.x, b.y, 3.2, 0, 6.28); ctx.fill();\n"
+  "\t\tvar sp = Math.hypot(b.vx, b.vy) || 1, ux = b.vx / sp, uy = b.vy / sp;\n"
+  "\t\tctx.lineCap = 'round';\n"
+  "\t\tctx.strokeStyle = 'rgba(56,189,248,.28)'; ctx.lineWidth = 9;\n"
+  "\t\tctx.beginPath(); ctx.moveTo(b.x - ux * 30, b.y - uy * 30); ctx.lineTo(b.x, b.y); ctx.stroke();\n"
+  "\t\tctx.strokeStyle = 'rgba(125,211,252,.75)'; ctx.lineWidth = 4.5;\n"
+  "\t\tctx.beginPath(); ctx.moveTo(b.x - ux * 20, b.y - uy * 20); ctx.lineTo(b.x, b.y); ctx.stroke();\n"
+  "\t\tctx.drawImage(window.__YH_SPRITES.glowBlue, b.x - 17, b.y - 17, 34, 34);\n"
+  "\t\tvar bg = ctx.createRadialGradient(b.x - 2, b.y - 2, 0.5, b.x, b.y, 6.5);\n"
+  "\t\tbg.addColorStop(0, '#ffffff'); bg.addColorStop(0.55, '#bae6fd'); bg.addColorStop(1, '#0284c7');\n"
+  "\t\tctx.fillStyle = bg; ctx.beginPath(); ctx.arc(b.x, b.y, 6, 0, 6.28); ctx.fill();\n"
+  "\t\tctx.strokeStyle = 'rgba(224,242,254,.9)'; ctx.lineWidth = 1.2; ctx.stroke();\n"
   "\t\tctx.restore();\n\t}", game, count=1, flags=re.S)
 game = re.sub(r"function drawEbullet\(b\) \{.*?\n\t\}",
   "function drawEbullet(b) {\n"
   "\t\tctx.save();\n"
   "\t\tvar pulse = 1 + 0.22 * Math.sin(elapsed * 12 + b.x);\n"
-  "\t\tctx.fillStyle = 'rgba(244,114,182,.4)'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 1.9 * pulse, 0, 6.28); ctx.fill();\n"
-  "\t\tctx.fillStyle = '#ec4899'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * pulse, 0, 6.28); ctx.fill();\n"
+  "\t\tvar gr2 = b.r * 3.4 * pulse;\n"
+  "\t\tctx.drawImage(window.__YH_SPRITES.glowPink, b.x - gr2, b.y - gr2, gr2 * 2, gr2 * 2);\n"
+  "\t\tvar eg = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.35, 0.5, b.x, b.y, b.r * pulse);\n"
+  "\t\teg.addColorStop(0, '#fff1f2'); eg.addColorStop(0.45, '#f472b6'); eg.addColorStop(1, '#be185d');\n"
+  "\t\tctx.fillStyle = eg; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * pulse, 0, 6.28); ctx.fill();\n"
   "\t\tctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * pulse, 0, 6.28); ctx.stroke();\n"
-  "\t\tctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.42, 0, 6.28); ctx.fill();\n"
+  "\t\tctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.3, 0, 6.28); ctx.fill();\n"
   "\t\tctx.restore();\n\t}", game, count=1, flags=re.S)
 game = re.sub(r"function drawGem\(g\) \{.*?\n\t\}",
   "function drawGem(g) {\n"
   "\t\tvar s = 7 + 1.8 * Math.sin(elapsed * 6 + g.x * 0.05);\n"
   "\t\tctx.save(); ctx.translate(g.x, g.y);\n"
-  "\t\tctx.fillStyle = 'rgba(253,224,71,.30)'; ctx.beginPath(); ctx.arc(0, 0, s * 1.9, 0, 6.28); ctx.fill();\n"
-  "\t\tctx.fillStyle = '#fde047'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6;\n"
+  "\t\tctx.drawImage(window.__YH_SPRITES.glowGold, -s * 2.1, -s * 2.1, s * 4.2, s * 4.2);\n"
+  "\t\tctx.fillStyle = 'rgba(2,6,23,.35)'; ctx.beginPath(); ctx.ellipse(0, s * 1.05, s * 0.8, s * 0.28, 0, 0, 6.28); ctx.fill();\n"
+  "\t\tvar gg = ctx.createLinearGradient(0, -s, 0, s); gg.addColorStop(0, '#fef9c3'); gg.addColorStop(0.5, '#fde047'); gg.addColorStop(1, '#d97706');\n"
+  "\t\tctx.fillStyle = gg; ctx.strokeStyle = '#fffbeb'; ctx.lineWidth = 1.6;\n"
   "\t\tctx.beginPath();\n"
   "\t\tfor (var k = 0; k < 10; k++) { var a = k * Math.PI / 5 - Math.PI / 2, rr = k % 2 ? s * 0.48 : s; ctx[k ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); }\n"
   "\t\tctx.closePath(); ctx.fill(); ctx.stroke();\n"
+  "\t\tctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(0, 0, s * 0.2, 0, 6.28); ctx.fill();\n"
   "\t\tctx.restore();\n\t}", game, count=1, flags=re.S)
-assert "drawEbullet" in game and "pulse" in game
+# particles: soft glowing orbs instead of flat squares
+game = re.sub(r"function drawParticle\(p\) \{.*?\n\t\}",
+  "function drawParticle(p) {\n"
+  "\t\tvar a = Math.max(0, Math.min(1, p.life));\n"
+  "\t\tctx.globalAlpha = a * 0.35; ctx.fillStyle = p.color;\n"
+  "\t\tctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, 6.28); ctx.fill();\n"
+  "\t\tctx.globalAlpha = a;\n"
+  "\t\tctx.beginPath(); ctx.arc(p.x, p.y, 2.6, 0, 6.28); ctx.fill();\n"
+  "\t\tctx.globalAlpha = a * 0.9; ctx.fillStyle = '#ffffff';\n"
+  "\t\tctx.beginPath(); ctx.arc(p.x - 0.8, p.y - 0.8, 1.1, 0, 6.28); ctx.fill();\n"
+  "\t\tctx.globalAlpha = 1;\n\t}", game, count=1, flags=re.S)
+# HUD health: hearts + numeric hp/maxHp
+game = game.replace(
+  "el.hudHealth.textContent = player ? '♥'.repeat(Math.max(0, player.hp)) + '<span class=\"hp-empty\">' + '♡'.repeat(Math.max(0, player.maxHp - player.hp)) + '</span>' : '';",
+  "el.hudHealth.textContent = player ? '♥'.repeat(Math.max(0, player.hp)) + '<span class=\"hp-empty\">' + '♡'.repeat(Math.max(0, player.maxHp - player.hp)) + '</span><span class=\"hp-num\">' + Math.max(0, player.hp) + '/' + player.maxHp + '</span>' : '';")
+assert "drawEbullet" in game and "hp-num" in game and "drawParticle" in game and "pulse" in game
 
 # latency: Pointer Events + coalesced events, HUD throttle
 old_touch_handlers = """		canvas.addEventListener('touchstart', touchMove, { passive: false });
